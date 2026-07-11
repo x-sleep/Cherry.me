@@ -1,0 +1,139 @@
+/* Styles for Journey page timeline and hero */
+
+.journey-hero {
+  background: transparent;
+  padding: 3.5rem 0 1rem;
+}
+
+.journey-hero__inner {
+  max-width: 1180px;
+  margin: 0 auto 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.journey-title {
+  font-size: clamp(2.6rem, 5.5vw, 3.8rem);
+  margin: 0 0 0.5rem;
+  line-height: 0.95;
+}
+
+.journey-intro {
+  border-left: 1px solid rgba(11,18,34,0.08);
+  padding-left: 1.25rem;
+  color: #445061;
+  margin: 0;
+  align-self: start;
+}
+
+.timeline {
+  max-width: 1180px;
+  margin: 0 auto 4rem;
+  padding: 1rem 1.5rem;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(11,18,34,0.06);
+  transform: translateX(-50%);
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin: 3rem 0;
+  position: relative;
+}
+
+.timeline-row--reverse {
+  /* swap the visual order using grid column placement so images alternate left/right */
+}
+
+.timeline-row--reverse .timeline-card {
+  grid-column: 2;
+}
+
+.timeline-row--reverse .timeline-image {
+  grid-column: 1;
+}
+
+.timeline-pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: #0b1222;
+  box-shadow: 0 0 0 4px rgba(11,18,34,0.04);
+  border-radius: 2px;
+}
+
+.timeline-card {
+  background: #fff;
+  border: 1px solid rgba(11,18,34,0.08);
+  padding: 1.8rem;
+  border-radius: 6px;
+}
+
+.timeline-card .card-meta {
+  font-size: 0.85rem;
+  color: #667089;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.timeline-card h3 {
+  margin: 0 0 0.75rem;
+}
+
+.timeline-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  filter: grayscale(0.6) contrast(1.05);
+  border: 8px solid #f1f3f1;
+}
+
+@media (max-width: 768px) {
+  .journey-hero__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-intro {
+    border-left: none;
+    padding-left: 0;
+    margin-top: 0.75rem;
+  }
+
+  .timeline {
+    padding: 0 0.5rem;
+  }
+
+  .timeline-row {
+    grid-template-columns: 1fr;
+    margin: 2rem 0;
+  }
+
+  .timeline-pin {
+    left: 10px;
+    transform: translateY(-50%);
+  }
+
+  .timeline::before {
+    left: 8px;
+    transform: none;
+    width: 2px;
+  }
+}
